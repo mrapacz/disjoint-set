@@ -104,7 +104,7 @@ class DisjointSet(Generic[T]):
     def __iter__(self) -> Iterator[tuple[T, T]]:
         """Iterate over items and their canonical elements."""
         try:
-            for key in self._data.keys():
+            for key in self._data:
                 yield key, self.find(key)
         except RuntimeError as e:
             raise InvalidInitialMappingError() from e

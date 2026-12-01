@@ -6,6 +6,8 @@ authors = [{ name = "Maciej Rapacz", email = "mmrapacz@protonmail.ch" }]
 requires-python = ">=3.10,<4"
 readme = "README.md"
 license = "MIT"
+license-files = ["LICENSE"]
+maintainers = [{ name = "Maciej Rapacz", email = "python.disjointset@gmail.com" }]
 classifiers = [
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.10",
@@ -16,13 +18,23 @@ classifiers = [
 ]
 dependencies = ["typing-extensions"]
 
+[project.urls]
+Repository = "https://github.com/mrapacz/disjoint-set"
+
+[tool.ruff]
+target-version = "py310"
+
+[tool.ruff.lint]
+extend-select = ["I"]
+
 [dependency-groups]
 dev = [
     "pytest>=8.1.1,<9",
-    "pre-commit==3.5.0",
+    "prek",
+    "ruff",
+    "rust-just",
     "toml>=0.10.2",
     "pyright>=1.1.408",
-    "setuptools",
 ]
 
 [tool.uv]

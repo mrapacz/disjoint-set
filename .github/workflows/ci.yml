@@ -1,23 +1,36 @@
 name: CI
-
 on: [push, pull_request]
+permissions:
+  contents: read
 
 jobs:
-  build:
+  test:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        python-version: ["3.10", "3.11", "3.12", "3.13", "3.14"]
-
+        python: ["3.10", "3.11", "3.12", "3.13", "3.14"]
+    env:
+      UV_PYTHON: ${{ matrix.python }}
     steps:
-    - uses: actions/checkout@v3
-    - name: Set up Python ${{ matrix.python-version }}
-      uses: actions/setup-python@v4
-      with:
-        python-version: ${{ matrix.python-version }}
-    - name: Install uv
-      run: curl -LsSf https://astral.sh/uv/install.sh | sh
-    - name: Run tests
-      run: |
-        source ~/.cargo/env
-        make test
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --locked
+      - run: uv run --locked just test
+
+  quality:
+    runs-on: ubuntu-latest
+    env:
+      UV_PYTHON: "3.14"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --locked
+      - run: uv run --locked just lint
+      - run: uv run --locked just typecheck
+      - run: uv run --locked just build
+      - name: Smoke-test installed wheel
+        working-directory: ${{ runner.temp }}
+        run: |
+          uv venv wheel-env
+          uv pip install --python wheel-env/bin/python "$GITHUB_WORKSPACE"/dist/*.whl
+          wheel-env/bin/python -c 'from disjoint_set import DisjointSet; from importlib.resources import files; assert DisjointSet().find(1) == 1; assert files("disjoint_set").joinpath("py.typed").is_file()'

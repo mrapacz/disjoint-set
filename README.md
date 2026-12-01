@@ -115,3 +115,10 @@ Feel free to open any issues on github.
 ## License
 
 This project is licensed under the MIT License - see the [LICENSE.md](LICENSE.md) file for details
+
+## Development
+
+Run `uv run just dev` to sync the locked development dependencies and install
+the Git hooks. Run `uv run just check` for lint, formatting, doctests, unit
+tests, and type checking. Use `uv run just fix` to apply Ruff fixes and
+`uv run just build` to build the source distribution and wheel.
