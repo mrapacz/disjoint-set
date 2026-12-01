@@ -38,6 +38,8 @@ dev = [
 ]
 
 [tool.uv]
+exclude-newer = "7 days"
+exclude-newer-package = { certifi = "0 days", pip = "0 days", uv = "0 days" }
 default-groups = "all"
 
 [tool.uv.build-backend]
