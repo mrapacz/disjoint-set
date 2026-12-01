@@ -17,7 +17,7 @@
         "patch"
       ],
       "automerge": true,
-      "minimumReleaseAge": "30 days"
+      "minimumReleaseAge": "7 days"
     },
     {
       "matchUpdateTypes": [
