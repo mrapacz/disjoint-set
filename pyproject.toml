@@ -29,7 +29,7 @@ extend-select = ["I"]
 
 [dependency-groups]
 dev = [
-    "pytest>=8.1.1,<9",
+    "pytest>=9.2.0",
     "prek",
     "ruff",
     "rust-just",
@@ -45,5 +45,5 @@ module-name = ["disjoint_set"]
 module-root = ""
 
 [build-system]
-requires = ["uv_build>=0.8.24,<0.9.0"]
+requires = ["uv_build>=0.13.10,<0.14"]
 build-backend = "uv_build"
