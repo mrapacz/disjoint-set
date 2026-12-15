@@ -90,3 +90,13 @@ def test_raises_on_invalid_init_params() -> None:
 )
 def test_from_iterable(iterable: Any, expected_value: DisjointSet[Any]) -> None:
     assert DisjointSet.from_iterable(iterable=iterable) == expected_value
+
+
+def test_equality_ignores_component_member_order() -> None:
+    left: DisjointSet[int] = DisjointSet()
+    right: DisjointSet[int] = DisjointSet()
+
+    left.union(1, 9)
+    right.union(9, 1)
+
+    assert left == right
