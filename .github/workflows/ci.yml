@@ -26,7 +26,6 @@ jobs:
       - uses: astral-sh/setup-uv@v10.4.1
       - run: uv sync --locked
       - run: uv run --locked just lint
-      - run: uv run --locked just typecheck
       - run: uv run --locked just build
       - name: Smoke-test installed wheel
         working-directory: ${{ runner.temp }}

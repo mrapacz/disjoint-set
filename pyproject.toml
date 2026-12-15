@@ -34,7 +34,7 @@ dev = [
     "ruff",
     "rust-just",
     "toml>=0.10.2",
-    "pyright>=1.1.408",
+    "ty",
 ]
 
 [tool.uv]

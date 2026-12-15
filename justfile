@@ -5,7 +5,7 @@ dev:
     uv sync --locked
     uv run --locked prek install
 
-lint:
+lint: typecheck
     uv run --locked ruff check .
     uv run --locked ruff format --check .
 
@@ -17,9 +17,9 @@ test *args:
     uv run --locked pytest --doctest-modules --doctest-glob="*.md" {{args}}
 
 typecheck:
-    uv run --locked pyright
+    uv run --locked ty check
 
-check: lint test typecheck
+check: lint test
 
 build:
     uv build
