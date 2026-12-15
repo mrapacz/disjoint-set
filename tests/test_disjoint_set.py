@@ -92,7 +92,6 @@ def test_from_iterable(iterable: Any, expected_value: DisjointSet[Any]) -> None:
     assert DisjointSet.from_iterable(iterable=iterable) == expected_value
 
 
-
 def test_equality_ignores_component_member_order() -> None:
     left: DisjointSet[int] = DisjointSet()
     right: DisjointSet[int] = DisjointSet()
