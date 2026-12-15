@@ -1,6 +1,6 @@
 [project]
 name = "disjoint-set"
-version = "0.9.0"
+version = "0.9.1"
 description = "Disjoint Set data structure implementation for Python"
 authors = [{ name = "Maciej Rapacz", email = "mmrapacz@protonmail.ch" }]
 requires-python = ">=3.10,<4"
